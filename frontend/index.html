@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - Admin Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Authentication Screen -->
+  <div class="auth-container" id="auth-container">
+    <div class="auth-card glassmorphism">
+      <div class="auth-brand">
+        <i class="fa-solid fa-graduation-cap auth-brand-icon"></i>
+        <h1>EduPortal</h1>
+        <p class="text-muted">Academic Management Dashboard</p>
+      </div>
+
+      <!-- Login Form View -->
+      <div class="auth-view" id="login-view">
+        <h2>Administrator Login</h2>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="login-username" required placeholder="admin">
+            </div>
+            <span class="error-message" id="error-login-username"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <span class="error-message" id="error-login-password"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-auth">
+            <span>Log In</span> <i class="fa-solid fa-right-to-bracket"></i>
+          </button>
+        </form>
+        <p class="auth-toggle">Don't have an account? <a href="#" id="link-to-signup">Sign up</a></p>
+      </div>
+
+      <!-- Sign Up Form View -->
+      <div class="auth-view hidden" id="signup-view">
+        <h2>Create Administrator Account</h2>
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="signup-username" required placeholder="new_admin">
+            </div>
+            <span class="error-message" id="error-signup-username"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="signup-password" required placeholder="••••••••">
+            </div>
+            <span class="error-message" id="error-signup-password"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm-password">Confirm Password</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield-halved"></i>
+              <input type="password" id="signup-confirm-password" required placeholder="••••••••">
+            </div>
+            <span class="error-message" id="error-signup-confirm-password"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-auth">
+            <span>Register Account</span> <i class="fa-solid fa-user-plus"></i>
+          </button>
+        </form>
+        <p class="auth-toggle">Already have an account? <a href="#" id="link-to-login">Log in</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container hidden">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-graduation-cap brand-icon"></i>
+        <h2>EduPortal</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" id="nav-dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-students">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Students</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-profile" style="margin-bottom: 1rem;">
+          <div class="avatar" id="admin-avatar">AD</div>
+          <div class="user-info">
+            <span class="user-name" id="admin-username">Admin Portal</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" style="width: 100%; justify-content: center; background-color: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.2); color: var(--color-danger);">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Navigation Header -->
+      <header class="top-header">
+        <div class="header-title">
+          <h1 id="page-title">Dashboard Overview</h1>
+          <p id="page-subtitle" class="text-muted">Welcome back! Here is what's happening today.</p>
+        </div>
+        <div class="header-actions">
+          <div class="date-display">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="current-date">July 8, 2026</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid" id="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper blue">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div class="stat-details">
+            <span class="stat-label">Total Students</span>
+            <h3 class="stat-value" id="stat-total-students">0</h3>
+          </div>
+          <div class="stat-progress-bar">
+            <div class="stat-progress blue" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrapper purple">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="stat-details">
+            <span class="stat-label">Active Courses</span>
+            <h3 class="stat-value" id="stat-total-courses">0</h3>
+          </div>
+          <div class="stat-progress-bar">
+            <div class="stat-progress purple" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrapper green">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div class="stat-details">
+            <span class="stat-label">Top Graders (A)</span>
+            <h3 class="stat-value" id="stat-top-graders">0</h3>
+          </div>
+          <div class="stat-progress-bar">
+            <div class="stat-progress green" style="width: 100%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Management Controls -->
+      <section class="controls-section">
+        <div class="search-filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Search by name or roll number...">
+          </div>
+          <div class="filter-box">
+            <select id="course-filter">
+              <option value="">All Courses</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-add-student-modal">
+          <i class="fa-solid fa-plus"></i> Add Student
+        </button>
+      </section>
+
+      <!-- Data Table Card -->
+      <section class="table-card">
+        <div class="table-header">
+          <h2>Student Directory</h2>
+          <span class="badge" id="results-count">0 students</span>
+        </div>
+        <div class="table-responsive">
+          <table class="students-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll Number</th>
+                <th>Course</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>Joined Date</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body">
+              <!-- Dynamically populated via JS -->
+              <tr>
+                <td colspan="7" class="loading-state">
+                  <i class="fa-solid fa-circle-notch fa-spin"></i> Loading student directory...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Table Empty State -->
+        <div class="empty-state hidden" id="table-empty-state">
+          <div class="empty-icon-wrapper">
+            <i class="fa-regular fa-folder-open"></i>
+          </div>
+          <h3>No students found</h3>
+          <p class="text-muted">Try adjusting your search terms or add a new student to the directory.</p>
+          <button class="btn btn-secondary btn-sm" id="btn-clear-filters">Clear Search & Filters</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add/Edit Student Modal -->
+  <div class="modal-overlay hidden" id="student-modal">
+    <div class="modal-content glassmorphism">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Student Record</h3>
+        <button class="btn-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="student-form" class="modal-form" novalidate>
+        <input type="hidden" id="student-id">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="student-name">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" id="student-name" required placeholder="John Doe">
+            </div>
+            <span class="error-message" id="error-name"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="student-email">Email Address</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="student-email" required placeholder="john.doe@university.edu">
+            </div>
+            <span class="error-message" id="error-email"></span>
+          </div>
+        </div>
+
+        <div class="form-row split">
+          <div class="form-group">
+            <label for="student-roll">Roll Number</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-id-badge"></i>
+              <input type="text" id="student-roll" required placeholder="CS-2026-08">
+            </div>
+            <span class="error-message" id="error-roll"></span>
+          </div>
+          <div class="form-group">
+            <label for="student-course">Course / Department</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <input type="text" id="student-course" required placeholder="Computer Science">
+            </div>
+            <span class="error-message" id="error-course"></span>
+          </div>
+        </div>
+
+        <div class="form-row split">
+          <div class="form-group">
+            <label for="student-age">Age</label>
+            <div class="input-wrapper">
+              <i class="fa-regular fa-calendar-check"></i>
+              <input type="number" id="student-age" required min="16" max="100" placeholder="20">
+            </div>
+            <span class="error-message" id="error-age"></span>
+          </div>
+          <div class="form-group">
+            <label for="student-grade">Grade</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-award"></i>
+              <select id="student-grade" required>
+                <option value="" disabled selected>Select Grade</option>
+                <option value="A">Grade A</option>
+                <option value="B">Grade B</option>
+                <option value="C">Grade C</option>
+                <option value="D">Grade D</option>
+                <option value="F">Grade F</option>
+              </select>
+            </div>
+            <span class="error-message" id="error-grade"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-modal">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay hidden" id="delete-modal">
+    <div class="modal-content glassmorphism modal-warning">
+      <div class="modal-header">
+        <h3>Delete Student Record</h3>
+        <button class="btn-close" id="btn-close-delete-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="warning-icon-wrapper">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h4>Are you absolutely sure?</h4>
+        <p class="text-muted">This action will permanently delete the record for <strong id="delete-student-name"></strong>. This cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-delete">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-delete">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Client Script -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

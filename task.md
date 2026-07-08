@@ -1,0 +1,11 @@
+- [x] Backend Authentication Setup
+  - [x] Update `backend/package.json` and install `bcryptjs` and `jsonwebtoken`
+  - [x] Implement `backend/authDb.js` to manage credentials
+  - [x] Add authentication token middleware & registration/login endpoints in `backend/server.js`
+- [x] Frontend Authentication UI & Logic
+  - [x] Integrate Auth view overlay & Logout buttons in `frontend/index.html`
+  - [x] Apply CSS styles for the authentication layouts in `frontend/style.css`
+  - [x] Handle registration, login state, and request interceptors in `frontend/app.js`
+- [x] Integration & Testing
+  - [x] Restart backend and frontend servers
+  - [x] Perform full automated/manual authentication tests
